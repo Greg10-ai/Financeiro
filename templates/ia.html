@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>IA - Assistente Virtual</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      padding: 40px;
+      color: #333;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      padding: 30px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #005baa;
+    }
+
+    #chat-box {
+      height: 400px;
+      overflow-y: auto;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 10px;
+      background: #f1f1f1;
+      margin-bottom: 20px;
+    }
+
+    .user-message, .ia-message {
+      margin-bottom: 15px;
+      padding: 10px;
+      border-radius: 8px;
+      max-width: 90%;
+    }
+
+    .user-message {
+      background: #d9edf7;
+      text-align: right;
+      margin-left: auto;
+    }
+
+    .ia-message {
+      background: #dff0d8;
+      text-align: left;
+      margin-right: auto;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+      margin-bottom: 10px;
+    }
+
+    button {
+      padding: 10px 20px;
+      background: #005baa;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #004080;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Assistente IA</h1>
+    <div id="chat-box"></div>
+    <input type="text" id="pergunta" placeholder="Digite sua pergunta...">
+    <button onclick="enviarPergunta()">Enviar</button>
+  </div>
+
+  <script>
+    async function enviarPergunta() {
+      const perguntaInput = document.getElementById('pergunta');
+      const chatBox = document.getElementById('chat-box');
+      const pergunta = perguntaInput.value.trim();
+
+      if (!pergunta) return;
+
+      chatBox.innerHTML += `<div class="user-message">${pergunta}</div>`;
+      perguntaInput.value = '';
+
+      const response = await fetch('/ia/perguntar', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pergunta: pergunta })
+      });
+
+      const data = await response.json();
+
+      if (data.resposta) {
+        chatBox.innerHTML += `<div class="ia-message">${data.resposta}</div>`;
+      } else {
+        chatBox.innerHTML += `<div class="ia-message">Erro: ${data.erro}</div>`;
+      }
+
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+  </script>
+</body>
+</html>

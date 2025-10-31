@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tabela - Lançamentos</title>
+  <style>
+    :root{
+      --blue-dark: #072445; /* fundo principal */
+      --blue-mid:  #0b5ea8; /* cabeçalho */
+      --black:     #000000; /* detalhes / texto */
+      --white:     #ffffff;
+      --row-alt:   rgba(255,255,255,0.03);
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(180deg, var(--blue-dark) 0%, #053050 100%);
+      color:var(--white);
+      -webkit-font-smoothing:antialiased;
+    }
+
+    .wrap{
+      max-width:1200px;
+      margin:32px auto;
+      padding:24px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border-radius:10px;
+      box-shadow: 0 6px 30px rgba(0,0,0,0.45);
+      border: 2px solid rgba(0,0,0,0.6);
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      gap:16px;
+      margin-bottom:18px;
+    }
+
+    .logo-circle{
+      width:56px;
+      height:56px;
+      border-radius:10px;
+      background: linear-gradient(135deg,var(--blue-mid), #2b8be0);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      color:var(--white);
+      box-shadow: 0 4px 12px rgba(3,3,3,0.5);
+      border:2px solid var(--black);
+      font-size:18px;
+    }
+
+    h1{
+      font-size:20px;
+      margin:0;
+      color:var(--white);
+      letter-spacing:0.2px;
+    }
+    p.lead{
+      margin:0;
+      color: #cfe6ff;
+      font-size:13px;
+    }
+
+    .table-wrap{
+      overflow-x:auto;
+      margin-top:18px;
+      border-radius:8px;
+      border:1px solid rgba(0,0,0,0.6);
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      min-width:1000px;
+    }
+
+    thead th{
+      text-align:left;
+      padding:14px 12px;
+      background: linear-gradient(180deg, var(--blue-mid), #0b66c7);
+      color:var(--white);
+      font-weight:600;
+      border-bottom:3px solid var(--black);
+      border-right:1px solid rgba(0,0,0,0.6);
+    }
+
+    thead th:last-child{ border-right: none; }
+
+    tbody td{
+      padding:12px;
+      background: transparent;
+      color: #e9f3ff;
+      border-bottom:1px solid rgba(255,255,255,0.03);
+      border-right:1px solid rgba(0,0,0,0.06);
+      vertical-align:middle;
+    }
+    tbody td:last-child{ border-right:none; }
+
+    tbody tr:nth-child(even) td{
+      background: var(--row-alt);
+    }
+
+    /* linhas vazias simulando campos em branco com underline */
+    .cell-empty{
+      min-height:22px;
+      border-bottom:1px dashed rgba(255,255,255,0.12);
+      display:block;
+      padding-bottom:6px;
+    }
+
+    /* colunas responsivas para visual melhor em telas pequenas */
+    @media (max-width:900px){
+      thead th, tbody td{
+        padding:10px 8px;
+        font-size:13px;
+      }
+      .logo-circle{ width:48px; height:48px; font-size:16px;}
+    }
+
+    /* botão de ação (opcional) */
+    .actions{
+      margin-top:14px;
+      display:flex;
+      gap:8px;
+      justify-content:flex-end;
+    }
+    .btn{
+      background:var(--black);
+      color:var(--white);
+      padding:8px 12px;
+      border-radius:8px;
+      border:2px solid rgba(255,255,255,0.06);
+      cursor:pointer;
+      font-weight:600;
+    }
+    .btn.secondary{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.06);
+      color:#dff0ff;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo-circle">LC</div>
+      <div>
+        <h1>Planilha de Lançamentos</h1>
+        <p class="lead">Tabela com as colunas: Data de lançamento, Nome do PN, Nome Conta contábil, Nome da contra partida e Valor.</p>
+      </div>
+    </header>
+
+    <div class="table-wrap" role="region" aria-label="Tabela de lançamentos">
+      <table>
+        <thead>
+          <tr>
+            <th>Data de lançamento</th>
+            <th>Nome do PN</th>
+            <th>Nome Conta contábil</th>
+            <th>Nome da contra partida</th>
+            <th style="text-align:right;">Valor</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- 20 linhas vazias como na imagem -->
+          <!-- Altere ou adicione linhas conforme necessário -->
+          <tr>
+            <td><span class="cell-empty"></span></td>
+            <td><span class="cell-empty"></span></td>
+            <td><span class="cell-empty"></span></td>
+            <td><span class="cell-empty"></span></td>
+            <td style="text-align:right;"><span class="cell-empty"></span></td>
+          </tr>
+          <tr>
+            <td><span class="cell-empty"></span></td>
+            <td><span class="cell-empty"></span></td>
+            <td><span class="cell-empty"></span></td>
+            <td><span class="cell-empty"></span></td>
+            <td style="text-align:right;"><span class="cell-empty"></span></td>
+          </tr>
+          <tr>
+            <td><span class="cell-empty"></span></td>
+            <td><span class="cell-empty"></span></td>
+            <td><span class="cell-empty"></span></td>
+            <td><span class="cell-empty"></span></td>
+            <td style="text-align:right;"><span class="cell-empty"></span></td>
+          </tr>
+          <tr>
+            <td><span class="cell-empty"></span></td>
+            <td><span class="cell-empty"></span></td>
+            <td><span class="cell-empty"></span></td>
+            <td><span class="cell-empty"></span></td>
+            <td style="text-align:right;"><span class="cell-empty"></span></td>
+          </tr>
+          <tr>
+            <td><span class="cell-empty"></span></td>
+            <td><span class="cell-empty"></span></td>
+            <td><span class="cell-empty"></span></td>
+            <td><span class="cell-empty"></span></td>
+            <td style="text-align:right;"><span class="cell-empty"></span></td>
+          </tr>
+          <tr>
+            <td><span class="cell-empty"></span></td>
+            <td><span class="cell-empty"></span></td>
+            <td><span class="cell-empty"></span></td>
+            <td><span class="cell-empty"></span></td>
+            <td style="text-align:right;"><span class="cell-empty"></span></td>
+          </tr>
+          <tr>
+            <td><span class="cell-empty"></span></td>
+            <td><span class="cell-empty"></span></td>
+            <td><span class="cell-empty"></span></td>
+            <td><span class="cell-empty"></span></td>
+            <td style="text-align:right;"><span class="cell-empty"></span></td>
+          </tr>
+          <tr>
+            <td><span class="cell-empty"></span></td>
+            <td><span class="cell-empty"></span></td>
+            <td><span class="cell-empty"></span></td>
+            <td><span class="cell-empty"></span></td>
+            <td style="text-align:right;"><span class="cell-empty"></span></td>
+          </tr>
+          <tr>
+            <td><span class="cell-empty"></span></td>
+            <td><span class="cell-empty"></span></td>
+            <td><span class="cell-empty"></span></td>
+            <td><span class="cell-empty"></span></td>
+            <td style="text-align:right;"><span class="cell-empty"></span></td>
+          </tr>
+          <tr>
+            <td><span class="cell-empty"></span></td>
+            <td><span class="cell-empty"></span></td>
+            <td><span class="cell-empty"></span></td>
+            <td><span class="cell-empty"></span></td>
+            <td style="text-align:right;"><span class="cell-empty"></span></td>
+          </tr>
+
+          <!-- mais 10 linhas para encher -->
+          <tr><td><span class="cell-empty"></span></td><td><span class="cell-empty"></span></td><td><span class="cell-empty"></span></td><td><span class="cell-empty"></span></td><td style="text-align:right;"><span class="cell-empty"></span></td></tr>
+          <tr><td><span class="cell-empty"></span></td><td><span class="cell-empty"></span></td><td><span class="cell-empty"></span></td><td><span class="cell-empty"></span></td><td style="text-align:right;"><span class="cell-empty"></span></td></tr>
+          <tr><td><span class="cell-empty"></span></td><td><span class="cell-empty"></span></td><td><span class="cell-empty"></span></td><td><span class="cell-empty"></span></td><td style="text-align:right;"><span class="cell-empty"></span></td></tr>
+          <tr><td><span class="cell-empty"></span></td><td><span class="cell-empty"></span></td><td><span class="cell-empty"></span></td><td><span class="cell-empty"></span></td><td style="text-align:right;"><span class="cell-empty"></span></td></tr>
+          <tr><td><span class="cell-empty"></span></td><td><span class="cell-empty"></span></td><td><span class="cell-empty"></span></td><td><span class="cell-empty"></span></td><td style="text-align:right;"><span class="cell-empty"></span></td></tr>
+          <tr><td><span class="cell-empty"></span></td><td><span class="cell-empty"></span></td><td><span class="cell-empty"></span></td><td><span class="cell-empty"></span></td><td style="text-align:right;"><span class="cell-empty"></span></td></tr>
+          <tr><td><span class="cell-empty"></span></td><td><span class="cell-empty"></span></td><td><span class="cell-empty"></span></td><td><span class="cell-empty"></span></td><td style="text-align:right;"><span class="cell-empty"></span></td></tr>
+          <tr><td><span class="cell-empty"></span></td><td><span class="cell-empty"></span></td><td><span class="cell-empty"></span></td><td><span class="cell-empty"></span></td><td style="text-align:right;"><span class="cell-empty"></span></td></tr>
+          <tr><td><span class="cell-empty"></span></td><td><span class="cell-empty"></span></td><td><span class="cell-empty"></span></td><td><span class="cell-empty"></span></td><td style="text-align:right;"><span class="cell-empty"></span></td></tr>
+          <tr><td><span class="cell-empty"></span></td><td><span class="cell-empty"></span></td><td><span class="cell-empty"></span></td><td><span class="cell-empty"></span></td><td style="text-align:right;"><span class="cell-empty"></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="actions" aria-hidden="true">
+      <button class="btn">Exportar (opcional)</button>
+      <button class="btn secondary">Imprimir</button>
+    </div>
+  </div>
+</body>
+</html>

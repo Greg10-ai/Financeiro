@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Menu Inicial - 3i</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #000;
+      color: #40B3D6;
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .sidebar {
+      width: 220px;
+      background-color: #111;
+      padding: 40px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.3s ease;
+    }
+
+    .sidebar.hidden {
+      transform: translateX(-220px);
+    }
+
+    .sidebar .logo-button {
+      font-size: 36px;
+      font-weight: bold;
+      margin-bottom: 50px;
+      color: #40B3D6;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .sidebar .logo-button:hover {
+      transform: scale(1.1);
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      margin: 15px 0;
+      cursor: pointer;
+      transition: background 0.3s;
+      padding: 10px 20px;
+      border-radius: 10px;
+    }
+
+    .menu-item:hover {
+      background-color: #222;
+    }
+
+    .menu-item.active {
+      background-color: #0d6efd;
+    }
+
+    .material-icons {
+      margin-right: 10px;
+      color: #40B3D6;
+    }
+
+    .menu-text {
+      color: #40B3D6;
+      font-size: 18px;
+    }
+
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 40px;
+      overflow-y: auto;
+      position: relative;
+      gap: 60px;
+      align-items: flex-start;
+    }
+
+    /* Novo botão da IA (logo) no canto superior direito */
+    .chat-icon {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      font-size: 28px;
+      cursor: pointer;
+      z-index: 999;
+      color: #0ff;
+      background-color: #111;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 8px #0ff;
+      transition: transform 0.3s ease;
+    }
+
+    .chat-icon:hover {
+      transform: scale(1.1);
+    }
+
+    /* IA Box agora oculta por padrão */
+    .ia-box {
+      display: none;
+      position: fixed;
+      top: 70px;
+      right: 20px;
+      background: #222;
+      border-radius: 12px;
+      padding: 20px;
+      width: 320px;
+      box-shadow: 0 0 10px #0ff;
+      text-align: center;
+      color: white;
+      z-index: 998;
+    }
+
+    input, button {
+      padding: 10px;
+      margin: 10px 0;
+      width: 90%;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+
+    #resposta {
+      margin-top: 20px;
+      color: #0ff;
+      min-height: 40px;
+      white-space: pre-wrap;
+    }
+
+    .center-logo {
+      font-size: 140px;
+      font-weight: bold;
+      color: #40B3D6;
+      opacity: 0.1;
+      cursor: pointer;
+      position: relative;
+      z-index: 10;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      user-select: none;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+    }
+
+    .center-logo.highlight {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+
+    .logout-button {
+      margin-top: auto;
+      padding: 10px 20px;
+      background-color: #222;
+      color: #40B3D6;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .logout-button:hover {
+      background-color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar" id="sidebar">
+    <div class="logo-button" onclick="toggleMenu()">3i</div>
+
+    <div class="menu-item" onclick="window.location.href='/vencidos'">
+      <span class="material-icons">dashboard</span>
+      <span class="menu-text">Vencidos</span>
+    </div>
+
+
+    <div class="menu-item" onclick="window.location.href='/controladoria'">
+      <span class="material-icons">people</span>
+      <span class="menu-text">Controladoria</span>
+    </div>
+
+    <div class="menu-item active" onclick="window.location.href='/financeiro'">
+      <span class="material-icons">attach_money</span>
+      <span class="menu-text">Financeiro</span>
+    </div>
+
+      <div class="menu-item" onclick="window.location.href='/relatorio'">
+      <span class="material-icons">people</span>
+      <span class="menu-text">Relatorio</span>
+    </div>
+
+    <div class="menu-item" onclick="window.location.href='/lancamento'">
+      <span class="material-icons">people</span>
+      <span class="menu-text">lancamento</span>
+    </div>
+
+
+    <div class="menu-item" onclick="window.location.href='/configuracoes'">
+      <span class="material-icons">settings</span>
+      <span class="menu-text">Configurações</span>
+    </div>
+
+    <button class="logout-button" onclick="window.location.href='/logout'">Sair</button>
+  </div>
+
+  <div class="main-content">
+    <div class="center-logo" id="centerLogo" onclick="toggleMenu()">3i</div>
+  </div>
+
+  <!-- Ícone do chat da IA -->
+  <div class="chat-icon" onclick="toggleIaBox()">🤖</div>
+
+  <!-- Caixa de diálogo da IA -->
+  <div class="ia-box" id="iaBox">
+    <h2>Fale com a IA</h2>
+    <input type="text" id="pergunta" placeholder="Digite sua pergunta...">
+    <br>
+    <button onclick="perguntarIA()">Perguntar</button>
+    <div id="resposta">Aguardando pergunta...</div>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      const sidebar = document.getElementById('sidebar');
+      const centerLogo = document.getElementById('centerLogo');
+      sidebar.classList.toggle('hidden');
+      centerLogo.classList.toggle('highlight');
+    }
+
+    function toggleIaBox() {
+      const box = document.getElementById("iaBox");
+      box.style.display = box.style.display === "block" ? "none" : "block";
+    }
+
+    function perguntarIA() {
+      const pergunta = document.getElementById("pergunta").value.trim();
+      const respostaDiv = document.getElementById("resposta");
+      if (!pergunta) {
+        respostaDiv.innerHTML = "Digite uma pergunta antes de enviar.";
+        return;
+      }
+      respostaDiv.innerHTML = "Pensando...";
+
+      fetch("/ia/perguntar", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ pergunta: pergunta })
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.resposta) {
+          respostaDiv.innerHTML = data.resposta;
+        } else if (data.erro) {
+          respostaDiv.innerHTML = "Erro: " + data.erro;
+        }
+      })
+      .catch(error => {
+        respostaDiv.innerHTML = "Erro ao se comunicar com a IA.";
+        console.error("Erro:", error);
+      });
+    }
+  </script>
+</body>
+</html>

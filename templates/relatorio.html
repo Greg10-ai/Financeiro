@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relatório - Controladoria</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: #0d1b2a;
+      color: #fff;
+      text-align: center;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    h1 {
+      color: #fff;
+      margin-bottom: 40px;
+    }
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    #mensagem {
+      margin-top: 25px;
+      color: #a8dadc;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Relatório - Fazer os Vencidos</h1>
+
+  <button id="btnVencidos">Fazer os Vencidos</button>
+
+  <p id="mensagem"></p>
+
+  <script>
+    document.getElementById("btnVencidos").addEventListener("click", async function() {
+      document.getElementById("mensagem").textContent = "Executando o script...";
+      try {
+        const resposta = await fetch("/executar_vencidos", { method: "POST" });
+        const dados = await resposta.json();
+        if (resposta.ok) {
+          document.getElementById("mensagem").textContent = dados.mensagem + 
+            (dados.saida ? " → " + dados.saida : "");
+        } else {
+          document.getElementById("mensagem").textContent = "Erro: " + dados.erro;
+        }
+      } catch (err) {
+        document.getElementById("mensagem").textContent = "Erro ao conectar ao servidor.";
+      }
+    });
+  </script>
+</body>
+</html>
